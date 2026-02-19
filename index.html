@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>春天时钟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #87CEEB 0%, #FFE4E1 100%);
+            position: relative;
+        }
+
+        /* 云朵 */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.8;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 20%;
+            left: 20%;
+            animation: float 20s infinite;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud1::after {
+            width: 60px;
+            height: 40px;
+            top: -15px;
+            right: 10px;
+        }
+
+        .cloud2 {
+            width: 80px;
+            height: 35px;
+            top: 30%;
+            right: 30%;
+            animation: float 25s infinite;
+        }
+
+        .cloud2::before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 15px;
+        }
+
+        .cloud2::after {
+            width: 50px;
+            height: 35px;
+            top: -10px;
+            right: 15px;
+        }
+
+        /* 太阳 */
+        .sun {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            top: 10%;
+            right: 15%;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+            animation: rotate 30s linear infinite;
+        }
+
+        /* 花朵 */
+        .flower {
+            position: absolute;
+            bottom: 0;
+        }
+
+        .flower1 {
+            left: 10%;
+        }
+
+        .flower2 {
+            left: 30%;
+        }
+
+        .flower3 {
+            right: 20%;
+        }
+
+        .stem {
+            width: 4px;
+            height: 100px;
+            background: #228B22;
+            margin: 0 auto;
+        }
+
+        .petals {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            margin: -30px auto 0;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: #FF69B4;
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom right;
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg); }
+        .petal:nth-child(2) { transform: rotate(72deg); }
+        .petal:nth-child(3) { transform: rotate(144deg); }
+        .petal:nth-child(4) { transform: rotate(216deg); }
+        .petal:nth-child(5) { transform: rotate(288deg); }
+
+        .center {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #FFD700;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* 时钟容器 */
+        .clock-container {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        /* 数字时钟 */
+        .digital-clock {
+            font-size: 48px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .date {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* 模拟时钟 */
+        .analog-clock {
+            width: 200px;
+            height: 200px;
+            border: 8px solid #333;
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto;
+            background: white;
+        }
+
+        .hand {
+            position: absolute;
+            background: #333;
+            transform-origin: bottom center;
+            bottom: 50%;
+            left: 50%;
+            border-radius: 10px;
+        }
+
+        .hour-hand {
+            width: 6px;
+            height: 60px;
+            margin-left: -3px;
+        }
+
+        .minute-hand {
+            width: 4px;
+            height: 80px;
+            margin-left: -2px;
+        }
+
+        .second-hand {
+            width: 2px;
+            height: 90px;
+            margin-left: -1px;
+            background: #ff0000;
+        }
+
+        .center-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        /* 时钟刻度 */
+        .number {
+            position: absolute;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .number12 { top: 10px; left: 50%; transform: translateX(-50%); }
+        .number3 { right: 10px; top: 50%; transform: translateY(-50%); }
+        .number6 { bottom: 10px; left: 50%; transform: translateX(-50%); }
+        .number9 { left: 10px; top: 50%; transform: translateY(-50%); }
+
+        /* 动画 */
+        @keyframes float {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .digital-clock {
+                font-size: 36px;
+            }
+
+            .analog-clock {
+                width: 150px;
+                height: 150px;
+            }
+
+            .hour-hand { height: 45px; }
+            .minute-hand { height: 60px; }
+            .second-hand { height: 70px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 云朵 -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <!-- 太阳 -->
+    <div class="sun"></div>
+
+    <!-- 花朵 -->
+    <div class="flower flower1">
+        <div class="stem"></div>
+        <div class="petals">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <div class="flower flower2">
+        <div class="stem"></div>
+        <div class="petals">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <div class="flower flower3">
+        <div class="stem"></div>
+        <div class="petals">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <!-- 时钟容器 -->
+    <div class="clock-container">
+        <div class="digital-clock" id="digital-clock"></div>
+        <div class="date" id="date"></div>
+        <div class="analog-clock">
+            <div class="hand hour-hand" id="hour-hand"></div>
+            <div class="hand minute-hand" id="minute-hand"></div>
+            <div class="hand second-hand" id="second-hand"></div>
+            <div class="center-dot"></div>
+            <div class="number number12">12</div>
+            <div class="number number3">3</div>
+            <div class="number number6">6</div>
+            <div class="number number9">9</div>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            // 更新数字时钟
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('digital-clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+            // 更新日期
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+            const weekday = weekdays[now.getDay()];
+            document.getElementById('date').textContent = `${year}年${month}月${day}日 ${weekday}`;
+
+            // 更新模拟时钟
+            const hour = now.getHours() % 12;
+            const minute = now.getMinutes();
+            const second = now.getSeconds();
+
+            const hourDegree = (hour * 30) + (minute * 0.5); // 每小时30度，每分钟0.5度
+            const minuteDegree = minute * 6; // 每分钟6度
+            const secondDegree = second * 6; // 每秒6度
+
+            document.getElementById('hour-hand').style.transform = `rotate(${hourDegree}deg)`;
+            document.getElementById('minute-hand').style.transform = `rotate(${minuteDegree}deg)`;
+            document.getElementById('second-hand').style.transform = `rotate(${secondDegree}deg)`;
+        }
+
+        // 初始化时钟并每秒更新
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
