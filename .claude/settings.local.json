@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(javac:*)",
+      "Bash(claude mcp add:*)",
+      "Bash(claude mcp list:*)",
+      "Bash(git commit:*)",
+      "Bash(curl:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}
